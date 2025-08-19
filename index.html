@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min-calculateur</title>
+</head>
+<style>
+    body {
+        max-width: 400px;
+        margin: auto;
+        text-align: center;
+        border: 1em solid cornflowerblue;
+    }
+
+
+    h3 {
+        color: cornflowerblue;
+    }
+
+    .contnaire {
+        background-color: bisque;
+        height: 300px
+    }
+
+    label {
+        display: block;
+    }
+
+    button {
+        display: block;
+        margin-top: 10px;
+        margin-left: 150px;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+        background-color: #0a750c;
+        color: chartreuse;
+
+    }
+</style>
+
+<body>
+    <div class="contnaire">
+        <h3>Calculateur marge bénéficiaire</h3>
+
+
+            <label> coûts de production </label>
+            <input type="number" id="couts">
+            <label>prix de vente </label>
+            <input type="number" id="prix">
+            <button onclick="CalculerMarge()">calculer</button>
+
+            <p id="resultats"></p>
+    </div>
+</body>
+<script>
+
+    function CalculerMarge() {
+        
+        let Couts = parseFloat(document.getElementById("couts").value);
+        let Prix = parseFloat(document.getElementById("prix").value);
+        // Vérifier que les champs sont valides
+        if (isNaN(Couts) || isNaN(Prix)) {
+            document.getElementById("resultats").textContent = "Veuillez saisir un nombre";
+            return;
+        }
+
+        // Vérifier qu'il n'y a pas de valeurs négatives
+        if (Couts < 0 || Prix < 0) {
+            document.getElementById("resultats").textContent = "Les valeurs négatives ne sont pas autorisées.";
+            document.getElementById("resultats").style.color = "red";
+            return;
+        }
+     // pour calculer
+        let Marge = Prix - Couts;
+
+        let resultat = "";
+        if (Marge > 0) {
+            resultat = `Bravo vous aviez gagne , ${Marge}`
+        } else if (Marge === 0) {
+            resultat = `equilibre, ni perdant ni gagnant`
+        } else {
+            resultat = `vous aviez perdu ${Math.abs(Marge)}`
+        }
+        document.getElementById("resultats").textContent = resultat;
+
+       // pour vider les champs apres avoir executer
+        document.getElementById("couts").value = "";
+        document.getElementById("prix").value = "";
+    }
+</script>
+
+</html>
