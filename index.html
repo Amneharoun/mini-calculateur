@@ -2,94 +2,101 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min-calculateur</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Min-calculateur</title>
 </head>
 <style>
-    body {
-        max-width: 400px;
-        margin: auto;
-        text-align: center;
-        border: 1em solid cornflowerblue;
-    }
+  body {
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+    border: 1em solid cornflowerblue;
+  }
 
+  h3 {
+    color: cornflowerblue;
+  }
 
-    h3 {
-        color: cornflowerblue;
-    }
+  .contnaire {
+    background-color: bisque;
+    height: 300px;
+    padding: 10px;
+  }
 
-    .contnaire {
-        background-color: bisque;
-        height: 300px
-    }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
 
-    label {
-        display: block;
-    }
-
-    button {
-        display: block;
-        margin-top: 10px;
-        margin-left: 150px;
-        border-radius: 5px;
-        font-size: 15px;
-        cursor: pointer;
-        background-color: #0a750c;
-        color: chartreuse;
-
-    }
+  button {
+    display: block;
+    margin-top: 15px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    background-color: #0a750c;
+    color: chartreuse;
+    padding: 5px 15px;
+  }
 </style>
 
 <body>
-    <div class="contnaire">
-        <h3>Calculateur marge bénéficiaire</h3>
+  <div class="contnaire">
+    <h3>Calculateur marge bénéficiaire</h3>
 
+    <label>Coûts de production</label>
+    <input type="number" id="couts" min="0">
 
-            <label> coûts de production </label>
-            <input type="number" id="couts">
-            <label>prix de vente </label>
-            <input type="number" id="prix">
-            <button onclick="CalculerMarge()">calculer</button>
+    <label>Prix de vente</label>
+    <input type="number" id="prix" min="0">
 
-            <p id="resultats"></p>
-    </div>
+    <button onclick="CalculerMarge()">Calculer</button>
+
+    <p id="resultats"></p>
+  </div>
 </body>
+
 <script>
+  function CalculerMarge() {
+    let Couts = parseFloat(document.getElementById("couts").value);
+    let Prix = parseFloat(document.getElementById("prix").value);
+    let resultatsEl = document.getElementById("resultats");
 
-    function CalculerMarge() {
-        
-        let Couts = parseFloat(document.getElementById("couts").value);
-        let Prix = parseFloat(document.getElementById("prix").value);
-        // Vérifier que les champs sont valides
-        if (isNaN(Couts) || isNaN(Prix)) {
-            document.getElementById("resultats").textContent = "Veuillez saisir un nombre";
-            return;
-        }
-
-        // Vérifier qu'il n'y a pas de valeurs négatives
-        if (Couts < 0 || Prix < 0) {
-            document.getElementById("resultats").textContent = "Les valeurs négatives ne sont pas autorisées.";
-            document.getElementById("resultats").style.color = "red";
-            return;
-        }
-     // pour calculer
-        let Marge = Prix - Couts;
-
-        let resultat = "";
-        if (Marge > 0) {
-            resultat = `Bravo vous aviez gagne , ${Marge}`
-        } else if (Marge === 0) {
-            resultat = `equilibre, ni perdant ni gagnant`
-        } else {
-            resultat = `vous aviez perdu ${Math.abs(Marge)}`
-        }
-        document.getElementById("resultats").textContent = resultat;
-
-       // pour vider les champs apres avoir executer
-        document.getElementById("couts").value = "";
-        document.getElementById("prix").value = "";
+    // Vérifier que les champs sont valides
+    if (isNaN(Couts) || isNaN(Prix)) {
+      resultatsEl.textContent = "Veuillez saisir un nombre.";
+      resultatsEl.style.color = "red";
+      return;
     }
+
+    // Vérifier qu'il n'y a pas de valeurs négatives
+    if (Couts < 0 || Prix < 0) {
+      resultatsEl.textContent = "Les valeurs négatives ne sont pas autorisées.";
+      resultatsEl.style.color = "red";
+      return;
+    }
+
+    // Calculer la marge
+    let Marge = Prix - Couts;
+
+    if (Marge > 0) {
+      resultatsEl.textContent = ` Bravo, vous avez gagné : ${Marge}`;
+      resultatsEl.style.color = "green";
+    } else if (Marge === 0) {
+      resultatsEl.textContent = " Équilibre, ni perte ni gain";
+      resultatsEl.style.color = "orange";
+    } else {
+      resultatsEl.textContent = `Vous avez perdu : ${Math.abs(Marge)}`;
+      resultatsEl.style.color = "red";
+    }
+
+    // Vider les champs après exécution
+    document.getElementById("couts").value = "";
+    document.getElementById("prix").value = "";
+  }
 </script>
 
 </html>
